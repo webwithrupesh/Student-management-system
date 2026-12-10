@@ -1,8 +1,11 @@
+
 import { toast } from "react-toastify";
 import axios from 'axios';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './adduser.css';
+
+const API_URL = "https://student-management-system-6d7t.onrender.com";
 
 function Adduser() {
 
@@ -27,20 +30,20 @@ function Adduser() {
 
         try {
             const response = await axios.post(
-                "http://localhost:3000/api/create",
+                `${API_URL}/api/create`,
                 user
             );
 
             console.log(response.data);
             toast.success("Student Added Successfully!");
 
-            setTimeout(() =>{
+            setTimeout(() => {
                 navigate("/");
-
-            },1500)
+            }, 1500);
 
         } catch (error) {
             console.log(error);
+            toast.error("Failed to add student!");
         }
     };
 
@@ -48,7 +51,6 @@ function Adduser() {
 
         <div className="add-page">
 
-            {/* Navbar */}
             <nav className="add-navbar">
 
                 <Link to="/" className="add-logo">
@@ -62,7 +64,6 @@ function Adduser() {
 
             </nav>
 
-            {/* Main Content */}
             <main className="add-main">
 
                 <div className="add-heading">
@@ -78,7 +79,6 @@ function Adduser() {
 
                 </div>
 
-                {/* Form Card */}
                 <div className="add-card">
 
                     <div className="add-card-heading">

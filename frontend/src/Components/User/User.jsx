@@ -8,9 +8,11 @@ import "./user.css";
 function User() {
   const [user, setUser] = useState([]);
 
+  const API_URL = "https://student-management-system-6d7t.onrender.com";
+
   useEffect(() => {
     axios
-      .get("http://localhost:3000/api/alluser")
+      .get(`${API_URL}/api/alluser`)
       .then((response) => {
         console.log(response.data);
         setUser(response.data.users);
@@ -20,25 +22,22 @@ function User() {
       });
   }, []);
 
-const handleDelete = async (id) => {
-  try {
-    await axios.delete(`http://localhost:3000/api/delete/${id}`);
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`${API_URL}/api/delete/${id}`);
 
-    const updateUser = user.filter((item) => item._id !== id);
-    setUser(updateUser);
+      const updateUser = user.filter((item) => item._id !== id);
+      setUser(updateUser);
 
-    toast.success("Student Deleted Successfully!");
-
-  } catch (error) {
-    console.log(error);
-    toast.error("Failed to Delete Student!");
-  }
-};
+      toast.success("Student Deleted Successfully!");
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to Delete Student!");
+    }
+  };
 
   return (
     <div className="dashboard">
-
-      {/* Navbar */}
       <nav className="navbar">
         <div className="logo">
           <span className="logo-icon">S</span>
@@ -50,9 +49,7 @@ const handleDelete = async (id) => {
         </div>
       </nav>
 
-      {/* Main Content */}
       <main className="main-content">
-
         <div className="welcome-section">
           <div>
             <p className="welcome-label">ADMIN DASHBOARD</p>
@@ -67,7 +64,6 @@ const handleDelete = async (id) => {
           </Link>
         </div>
 
-        {/* Statistics */}
         <div className="stats-container">
           <div className="stat-card">
             <div className="stat-icon">👨‍🎓</div>
@@ -86,9 +82,7 @@ const handleDelete = async (id) => {
           </div>
         </div>
 
-        {/* Student Table */}
         <section className="table-section">
-
           <div className="table-heading">
             <div>
               <h2>Student Records</h2>
@@ -159,13 +153,11 @@ const handleDelete = async (id) => {
               </tbody>
             </table>
           </div>
-
         </section>
 
         <footer>
           © 2026 StudentHub | Student Management System
         </footer>
-
       </main>
     </div>
   );

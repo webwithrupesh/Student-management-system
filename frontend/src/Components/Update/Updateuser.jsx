@@ -5,6 +5,8 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import "./update.css";
 
+const API_URL = "https://student-management-system-6d7t.onrender.com";
+
 function Update() {
 
     const { id } = useParams();
@@ -19,12 +21,13 @@ function Update() {
     // Get User Data
     useEffect(() => {
 
-        axios.get(`http://localhost:3000/api/getUserbyId/${id}`)
+        axios.get(`${API_URL}/api/getUserbyId/${id}`)
             .then((response) => {
                 setUser(response.data.user);
             })
             .catch((err) => {
                 console.log(err);
+                toast.error("Failed to fetch student details!");
             });
 
     }, [id]);
@@ -49,23 +52,21 @@ function Update() {
         try {
 
             const response = await axios.put(
-                `http://localhost:3000/api/update/${id}`,
+                `${API_URL}/api/update/${id}`,
                 user
             );
 
             console.log(response.data);
 
-                 toast.success("Student updated Successfully!");
-            
-                        setTimeout(() =>{
-                            navigate("/");
-            
-                        },1500)
+            toast.success("Student updated Successfully!");
 
-         
+            setTimeout(() => {
+                navigate("/");
+            }, 1500);
 
         } catch (error) {
             console.log(error);
+            toast.error("Failed to update student!");
         }
 
     };
@@ -74,7 +75,6 @@ function Update() {
 
         <div className="update-page">
 
-            {/* Navbar */}
             <nav className="update-navbar">
 
                 <Link to="/" className="update-logo">
@@ -88,7 +88,6 @@ function Update() {
 
             </nav>
 
-            {/* Main Content */}
             <main className="update-main">
 
                 <div className="update-heading">
@@ -102,7 +101,6 @@ function Update() {
                     </p>
                 </div>
 
-                {/* Form Card */}
                 <div className="update-card">
 
                     <div className="form-title">

@@ -12,8 +12,12 @@ const dns = require("node:dns");
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
-app.use(cors());
+
 app.use(express.json());
+
+app.use(cors({
+    origin: "https://student-management-system-1-1jsu.onrender.com"
+}))
 
 app.use("/api", router);
 
